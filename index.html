@@ -3,30 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#d8a7c7">
+<meta name="theme-color" content="#efb6d2">
+<link rel="preload" as="image" href="IMG_20260813_122859.png" fetchpriority="high">
 <meta name="description" content="Yusra Reminds — A reminder for every heart.">
 <title>Yusra Reminds</title>
 <style>
 :root{--pink:#d8a7c7;--deep:#38243a;--gold:#a87932;--glass:rgba(255,255,255,.34);--line:rgba(255,255,255,.72)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--deep);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 12% 8%,#fff8 0,transparent 38%),radial-gradient(ellipse at 90% 82%,#ffe5f2aa 0,transparent 38%),linear-gradient(135deg,#d8a7c7,#e7bfd6 52%,#d5a0c1);background-attachment:fixed}
+body{margin:0;min-height:100vh;color:var(--deep);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 12% 8%,#fff9 0,transparent 38%),radial-gradient(ellipse at 90% 82%,#ffe5f2c9 0,transparent 38%),linear-gradient(135deg,#f4c9df,#e9afd0 52%,#d994bd);background-attachment:fixed}
 button,input{font:inherit}
 a{text-decoration:none;color:inherit}
-#gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#092f29,#164c40 55%,#082b27)}
+#gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;overflow:hidden;background:radial-gradient(ellipse at 18% 18%,#fff9 0,transparent 34%),radial-gradient(ellipse at 82% 78%,#f8d4e9aa 0,transparent 38%),linear-gradient(145deg,#f5cde1,#e8acd0 52%,#d88fba)}
+#gate:before,#gate:after{content:"";position:absolute;width:55vw;height:55vw;max-width:620px;max-height:620px;border-radius:45% 55% 60% 40%;filter:blur(55px);opacity:.55;pointer-events:none;animation:liquidFloat 12s ease-in-out infinite alternate}
+#gate:before{background:#fff0f8;top:-22%;left:-12%}#gate:after{background:#c76ca7;right:-18%;bottom:-28%;animation-delay:-6s}
+@keyframes liquidFloat{to{transform:translate(8vw,-5vh) rotate(35deg) scale(1.15)}}
 #gate.hide{display:none}
-.panel{width:min(100%,420px);padding:38px 28px;text-align:center;border:1px solid #ffffff70;border-radius:30px;background:linear-gradient(135deg,#ffffff70,#ffffff20);backdrop-filter:blur(28px);box-shadow:0 25px 70px #0003;color:#fff4e8}
-.logo{width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #f6d9a4;margin:0 auto 18px}
-.brand{font-size:27px;letter-spacing:2px;color:#f6d9a4}
-.sub{font:10px Arial,sans-serif;letter-spacing:3px;color:#f4d7d0;margin:12px 0 30px}
+.panel{position:relative;z-index:1;width:min(100%,420px);padding:38px 28px;text-align:center;border:1px solid #ffffffb8;border-radius:30px;background:linear-gradient(135deg,#fff8f2a8,#f9d9eaa1 55%,#ffffff45);backdrop-filter:blur(32px);box-shadow:0 28px 80px #8f47734a,0 8px 28px #ffffff55,inset 0 1px 2px #fff;color:#70465f}
+.logo{width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #f6d9a4;margin:0 auto 18px;display:block;content-visibility:auto}
+.brand{font-size:27px;letter-spacing:2px;color:#98643d}
+.sub{font:10px Arial,sans-serif;letter-spacing:3px;color:#9a6c87;margin:12px 0 30px}
 .script{font-size:43px;font-style:italic;color:#f3b8d2;margin:15px 0}
-.desc{font:14px/1.8 Arial,sans-serif;max-width:290px;margin:0 auto 24px}
+.desc{font:14px/1.8 Arial,sans-serif;max-width:290px;margin:0 auto 24px;color:#79536d}
 input{width:100%;padding:15px 16px;border:1px solid #ffffff80;border-radius:16px;background:#ffffff25;color:inherit;outline:none}
-#visitorName{text-align:center;color:white;font:15px Arial,sans-serif}
-#visitorName::placeholder{color:#f4e6e8}
+#visitorName{text-align:center;color:#70465f;font:15px Arial,sans-serif}
+#visitorName::placeholder{color:#a9829a}
 button,.social-link{border:0;border-radius:30px;padding:14px 24px;background:linear-gradient(135deg,#f4c1d8,#df91b8);color:#44263c;font: bold 13px Arial,sans-serif;letter-spacing:.4px;cursor:pointer;transition:.2s}
 button:hover,.social-link:hover{transform:translateY(-2px);filter:brightness(1.04)}
 #enter{width:100%;margin-top:12px;padding:16px;border-radius:16px}
-#error{font:12px Arial,sans-serif;color:#ffd0d0;margin-top:10px}
+#error{font:12px Arial,sans-serif;color:#a53d72;margin-top:10px}
+#welcomeSplash{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 15% 15%,#fff9,transparent 38%),radial-gradient(ellipse at 85% 80%,#f4c0dcaa,transparent 40%),linear-gradient(135deg,#f7d7e8,#e6a9ce 55%,#d98dbb);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
+#welcomeSplash.show{opacity:1;visibility:visible}
+.welcome-glass{text-align:center;padding:42px 28px;width:min(100%,520px);border:1px solid #ffffffc9;border-radius:32px;background:#fff5;backdrop-filter:blur(28px);box-shadow:0 28px 90px #8d47704a,inset 0 1px 2px #fff;transform:translateY(22px) scale(.94);opacity:0}
+#welcomeSplash.show .welcome-glass{animation:welcomeIn .9s cubic-bezier(.2,.8,.2,1) forwards}
+.welcome-kicker{font:10px Arial,sans-serif;letter-spacing:4px;color:#95617f;margin-bottom:24px;animation:fadeUp .8s .2s both}
+.welcome-line{font-size:clamp(28px,6vw,42px);font-style:italic;color:#87516f;animation:fadeUp .8s .35s both}
+.welcome-brand{font-size:clamp(36px,8vw,58px);color:#a66a8d;text-shadow:0 5px 24px #fff9;margin-top:8px;animation:brandReveal 1s .5s both}
+.welcome-heart{color:#b9789c;letter-spacing:12px;margin-top:22px;animation:fadeUp .8s .75s both}
+@keyframes welcomeIn{to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes brandReveal{from{opacity:0;transform:scale(.8);letter-spacing:8px;filter:blur(8px)}to{opacity:1;transform:scale(1);letter-spacing:2px;filter:blur(0)}}
 main{min-height:100vh;display:flex;flex-direction:column}
 header{display:flex;align-items:center;justify-content:center;padding:26px 5%}
 .header-brand{display:flex;align-items:center;gap:12px;font-size:20px;letter-spacing:1px}
@@ -67,7 +82,7 @@ footer{text-align:center;padding:24px 16px 30px;color:#725c70;font:11px Arial,sa
 <body>
 <div id="gate">
   <div class="panel">
-    <img class="logo" src="IMG_20260813_122859.png" alt="Yusra Reminds logo" onerror="this.style.display='none'">
+    <img class="logo" src="IMG_20260813_122859.png" alt="Yusra Reminds logo" fetchpriority="high" decoding="async" onerror="this.style.display='none'">
     <div class="brand">YUSRA REMINDS</div>
     <div class="sub">A JOURNEY TOWARDS ALLAH ♡</div>
     <div class="script">Welcome! ♡</div>
@@ -79,6 +94,7 @@ footer{text-align:center;padding:24px 16px 30px;color:#725c70;font:11px Arial,sa
     </form>
   </div>
 </div>
+<div id="welcomeSplash" aria-live="polite" aria-hidden="true"><div class="welcome-glass"><div class="welcome-kicker">A JOURNEY TOWARDS ALLAH ♡</div><div class="welcome-line">Welcome to</div><div class="welcome-brand">Yusra Reminds</div><div class="welcome-heart">✧ ♡ ✧</div></div></div>
 
 <main>
   <header>
@@ -166,11 +182,20 @@ async function recordFirstVisit(name) {
   }
 }
 
-function enterSite(name) {
+function enterSite(name, animate = false) {
   gate.classList.add('hide');
   if (name) {
     const tagline = document.querySelector('.tagline');
     tagline.textContent = 'Welcome, ' + name + ' ♡ A reminder for every heart.';
+  }
+  if (animate) {
+    const splash = document.getElementById('welcomeSplash');
+    splash.classList.add('show');
+    splash.setAttribute('aria-hidden', 'false');
+    window.setTimeout(() => {
+      splash.classList.remove('show');
+      splash.setAttribute('aria-hidden', 'true');
+    }, 2100);
   }
 }
 
@@ -189,7 +214,7 @@ visitorForm.addEventListener('submit', async (event) => {
   enterButton.textContent = 'Please wait...';
   await recordFirstVisit(name);
   localStorage.setItem(welcomeKey, name);
-  enterSite(name);
+  enterSite(name, true);
   enterButton.disabled = false;
   enterButton.textContent = 'Enter Website →';
 });
