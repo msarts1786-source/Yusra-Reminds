@@ -149,7 +149,8 @@ footer{text-align:center;padding:24px 16px 30px;color:#725c70;font:11px Arial,sa
       </div>
     </form>
     <div class="admin-actions" id="loggedInActions" hidden>
-      <button type="button" id="logoutButton">Logout</button>
+      <button type="button" id="shareWebsiteButton">Share Website</button>
+      <button type="button" id="logoutButton" class="secondary">Logout</button>
     </div>
     <section id="visitorAdmin" hidden>
       <h3>Website Visitors</h3>
@@ -266,6 +267,29 @@ async function loadVisitorNames() {
   });
 }
 document.getElementById('visitorRefresh').addEventListener('click', loadVisitorNames);
+
+document.getElementById('shareWebsiteButton').addEventListener('click', async () => {
+  const shareData = {
+    title: 'Yusra Reminds',
+    text: 'A reminder for every heart. Visit Yusra Reminds:',
+    url: 'https://msarts1786-source.github.io/Yusra-Reminds/'
+  };
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+      adminStatus.textContent = 'Website share opened successfully.';
+    } else if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(shareData.url);
+      adminStatus.textContent = 'Website link copied. You can now share it anywhere.';
+    } else {
+      adminStatus.textContent = 'Copy this website link: ' + shareData.url;
+    }
+  } catch (error) {
+    if (error.name !== 'AbortError') {
+      adminStatus.textContent = 'Could not open sharing. Website link: ' + shareData.url;
+    }
+  }
+});
 
 function openAdmin() { adminModal.classList.add('show'); }
 function closeAdmin() { adminModal.classList.remove('show'); }
