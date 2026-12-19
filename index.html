@@ -46,7 +46,7 @@ footer{text-align:center;padding:24px 16px 30px;color:#725c70;font:11px Arial,sa
 .admin-link{display:inline-block;margin-top:12px;color:#725c70;opacity:.65;font-size:10px;text-decoration:underline;text-underline-offset:4px}
 #admin{display:none;position:fixed;inset:0;z-index:20;background:#092f29dd;backdrop-filter:blur(12px);padding:20px;place-items:center}
 #admin.show{display:grid}
-.admin-card{width:min(100%,390px);padding:28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,#ffffffd9,#ffffffa6);box-shadow:0 20px 60px #0003}
+.admin-card{width:min(100%,520px);max-height:90vh;overflow-y:auto;padding:28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,#ffffffd9,#ffffffa6);box-shadow:0 20px 60px #0003}
 .admin-card h2{font-weight:normal;color:var(--gold);margin:0 0 8px}
 .admin-card p{font:12px/1.6 Arial,sans-serif;color:#725c70}
 .admin-card label{display:block;margin:14px 0 7px;font:12px Arial,sans-serif;color:#65445f}
@@ -55,7 +55,7 @@ footer{text-align:center;padding:24px 16px 30px;color:#725c70;font:11px Arial,sa
 .admin-actions button{flex:1}
 .secondary{background:#ffffffa8;border:1px solid #fff}
 #adminStatus{min-height:18px;overflow-wrap:anywhere}
-#visitorAdmin{margin-top:18px;padding:16px;border:1px solid #ffffffa8;border-radius:18px;background:#ffffff75}
+#visitorAdmin{display:block;margin-top:18px;padding:16px;border:1px solid #ffffffa8;border-radius:18px;background:#ffffff75}
 #visitorAdmin h3{font-weight:normal;color:var(--gold);margin:0 0 10px}
 #visitorNames{font:13px/1.6 Arial,sans-serif;color:var(--deep);max-height:280px;overflow:auto}
 #visitorNames .visitor-row{padding:10px 0;border-bottom:1px solid #ffffffb8}
@@ -243,6 +243,7 @@ function setAdminState(user) {
   adminForm.hidden = authorised;
   loggedInActions.hidden = !authorised;
   visitorAdmin.hidden = !authorised;
+  visitorAdmin.style.display = authorised ? 'block' : 'none';
   adminStatus.textContent = authorised ? 'Successfully logged in as ' + user.email : '';
   if (authorised) loadVisitorNames();
   if (user && !authorised) supabase.auth.signOut();
@@ -274,6 +275,7 @@ document.getElementById('logoutButton').addEventListener('click', async () => {
   adminForm.hidden = false;
   loggedInActions.hidden = true;
   visitorAdmin.hidden = true;
+  visitorAdmin.style.display = 'none';
   adminStatus.textContent = 'You have logged out.';
   document.getElementById('adminPassword').value = '';
 });
