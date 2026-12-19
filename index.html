@@ -110,7 +110,10 @@ footer{text-align:center;padding:24px 16px 30px;color:#725c70;font:11px Arial,sa
 
 <div id="admin" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
   <div class="admin-card">
-    <h2 id="adminTitle">Admin Login</h2>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px">
+      <h2 id="adminTitle" style="margin:0">Admin Login</h2>
+      <button type="button" class="secondary" id="backToWebsite" style="width:auto;flex:0 0 auto;padding:9px 13px;font-size:11px">← Back</button>
+    </div>
     <p>Private access for the website administrator.</p>
     <form id="adminForm">
       <label for="adminEmail">Admin ID (email)</label>
@@ -131,7 +134,6 @@ footer{text-align:center;padding:24px 16px 30px;color:#725c70;font:11px Arial,sa
       <div id="visitorNames" aria-live="polite">Loading visitors...</div>
     </section>
     <p id="adminStatus" aria-live="polite"></p>
-    <button type="button" class="secondary" id="backToWebsite" style="width:100%;margin-top:10px">← Back to Website</button>
   </div>
 </div>
 
