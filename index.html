@@ -131,6 +131,7 @@ footer{text-align:center;padding:24px 16px 30px;color:#725c70;font:11px Arial,sa
       <div id="visitorNames" aria-live="polite">Loading visitors...</div>
     </section>
     <p id="adminStatus" aria-live="polite"></p>
+    <button type="button" class="secondary" id="backToWebsite" style="width:100%;margin-top:10px">← Back to Website</button>
   </div>
 </div>
 
@@ -236,6 +237,7 @@ function openAdmin() { adminModal.classList.add('show'); }
 function closeAdmin() { adminModal.classList.remove('show'); }
 document.getElementById('openAdmin').addEventListener('click', (event) => { event.preventDefault(); openAdmin(); });
 document.getElementById('closeAdmin').addEventListener('click', closeAdmin);
+document.getElementById('backToWebsite').addEventListener('click', closeAdmin);
 adminModal.addEventListener('click', (event) => { if (event.target === adminModal) closeAdmin(); });
 
 function setAdminState(user) {
