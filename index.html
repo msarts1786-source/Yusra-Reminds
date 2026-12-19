@@ -129,6 +129,9 @@ footer{text-align:center;padding:24px 16px 30px;color:#725c70;font:11px Arial,sa
   <footer>
     © <span id="year"></span> Yusra Reminds · Made with purpose.
     <br><a class="admin-link" href="#admin" id="openAdmin">Admin Login</a>
+    <div id="adminShareArea" hidden style="margin-top:14px">
+      <button type="button" id="shareWebsiteButton">↗ Share Website</button>
+    </div>
   </footer>
 </main>
 
@@ -150,7 +153,6 @@ footer{text-align:center;padding:24px 16px 30px;color:#725c70;font:11px Arial,sa
       </div>
     </form>
     <div class="admin-actions" id="loggedInActions" hidden>
-      <button type="button" id="shareWebsiteButton">Share Website</button>
       <button type="button" id="logoutButton" class="secondary">Logout</button>
     </div>
     <section id="visitorAdmin" hidden>
@@ -237,6 +239,7 @@ const loggedInActions = document.getElementById('loggedInActions');
 const visitorAdmin = document.getElementById('visitorAdmin');
 const visitorNames = document.getElementById('visitorNames');
 const loginButton = document.getElementById('loginButton');
+const adminShareArea = document.getElementById('adminShareArea');
 
 async function loadVisitorNames() {
   visitorNames.textContent = 'Loading visitors...';
@@ -305,6 +308,7 @@ function setAdminState(user) {
   loggedInActions.hidden = !authorised;
   visitorAdmin.hidden = !authorised;
   visitorAdmin.style.display = authorised ? 'block' : 'none';
+  adminShareArea.hidden = !authorised;
   adminStatus.textContent = authorised ? 'Successfully logged in as ' + user.email : '';
   if (authorised) loadVisitorNames();
   if (user && !authorised) supabase.auth.signOut();
@@ -337,6 +341,7 @@ document.getElementById('logoutButton').addEventListener('click', async () => {
   loggedInActions.hidden = true;
   visitorAdmin.hidden = true;
   visitorAdmin.style.display = 'none';
+  adminShareArea.hidden = true;
   adminStatus.textContent = 'You have logged out.';
   document.getElementById('adminPassword').value = '';
 });
