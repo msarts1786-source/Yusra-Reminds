@@ -55,6 +55,12 @@ footer{text-align:center;padding:24px 16px 30px;color:#725c70;font:11px Arial,sa
 .admin-actions button{flex:1}
 .secondary{background:#ffffffa8;border:1px solid #fff}
 #adminStatus{min-height:18px;overflow-wrap:anywhere}
+#visitorAdmin{margin-top:18px;padding:16px;border:1px solid #ffffffa8;border-radius:18px;background:#ffffff75}
+#visitorAdmin h3{font-weight:normal;color:var(--gold);margin:0 0 10px}
+#visitorNames{font:13px/1.6 Arial,sans-serif;color:var(--deep);max-height:280px;overflow:auto}
+#visitorNames .visitor-row{padding:10px 0;border-bottom:1px solid #ffffffb8}
+#visitorNames small{display:block;color:#725c70;margin-top:3px}
+#visitorRefresh{margin:0 0 10px;padding:10px 16px;font-size:11px}
 @media(max-width:520px){header{padding:20px 4%}.hero{padding:35px 18px 75px}.socials{flex-direction:column;align-items:center}.social-link{width:min(100%,270px)}.tagline{font-size:14px}}
 </style>
 </head>
@@ -119,6 +125,11 @@ footer{text-align:center;padding:24px 16px 30px;color:#725c70;font:11px Arial,sa
     <div class="admin-actions" id="loggedInActions" hidden>
       <button type="button" id="logoutButton">Logout</button>
     </div>
+    <section id="visitorAdmin" hidden>
+      <h3>Website Visitors</h3>
+      <button type="button" id="visitorRefresh" class="secondary">Refresh visitor list</button>
+      <div id="visitorNames" aria-live="polite">Loading visitors...</div>
+    </section>
     <p id="adminStatus" aria-live="polite"></p>
   </div>
 </div>
@@ -136,6 +147,22 @@ const visitorForm = document.getElementById('visitorForm');
 const visitorName = document.getElementById('visitorName');
 const welcomeKey = 'yusraVisitorName_v3';
 
+async function recordFirstVisit(name) {
+  const visitorKeyName = 'yusraVisitorKey_v1';
+  let visitorKey = localStorage.getItem(visitorKeyName);
+  if (visitorKey) return;
+  visitorKey = crypto.randomUUID();
+  const { error } = await supabase.from('visitors').insert({
+    nickname: name,
+    visitor_key: visitorKey
+  });
+  if (!error) {
+    localStorage.setItem(visitorKeyName, visitorKey);
+  } else {
+    console.error('Visitor could not be saved:', error.message);
+  }
+}
+
 function enterSite(name) {
   gate.classList.add('hide');
   if (name) {
@@ -145,14 +172,23 @@ function enterSite(name) {
 }
 
 const savedName = localStorage.getItem(welcomeKey);
-if (savedName) enterSite(savedName);
+if (savedName) {
+  enterSite(savedName);
+  recordFirstVisit(savedName);
+}
 
-visitorForm.addEventListener('submit', (event) => {
+visitorForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   const name = visitorName.value.trim().replace(/\s+/g, ' ');
   if (!name) return;
+  const enterButton = document.getElementById('enter');
+  enterButton.disabled = true;
+  enterButton.textContent = 'Please wait...';
+  await recordFirstVisit(name);
   localStorage.setItem(welcomeKey, name);
   enterSite(name);
+  enterButton.disabled = false;
+  enterButton.textContent = 'Enter Website →';
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -161,7 +197,40 @@ const adminModal = document.getElementById('admin');
 const adminForm = document.getElementById('adminForm');
 const adminStatus = document.getElementById('adminStatus');
 const loggedInActions = document.getElementById('loggedInActions');
+const visitorAdmin = document.getElementById('visitorAdmin');
+const visitorNames = document.getElementById('visitorNames');
 const loginButton = document.getElementById('loginButton');
+
+async function loadVisitorNames() {
+  visitorNames.textContent = 'Loading visitors...';
+  const { data, error } = await supabase
+    .from('visitors')
+    .select('nickname,visited_at')
+    .order('visited_at', { ascending: false })
+    .limit(500);
+  if (error) {
+    visitorNames.textContent = 'Could not load visitors: ' + error.message;
+    return;
+  }
+  visitorNames.replaceChildren();
+  if (!data || data.length === 0) {
+    visitorNames.textContent = 'No visitors recorded yet.';
+    return;
+  }
+  data.forEach((visitor) => {
+    const row = document.createElement('div');
+    row.className = 'visitor-row';
+    const name = document.createElement('strong');
+    name.textContent = visitor.nickname || 'Name not provided';
+    const date = document.createElement('small');
+    date.textContent = visitor.visited_at
+      ? new Date(visitor.visited_at).toLocaleString()
+      : 'Visit time unavailable';
+    row.append(name, date);
+    visitorNames.appendChild(row);
+  });
+}
+document.getElementById('visitorRefresh').addEventListener('click', loadVisitorNames);
 
 function openAdmin() { adminModal.classList.add('show'); }
 function closeAdmin() { adminModal.classList.remove('show'); }
@@ -173,7 +242,9 @@ function setAdminState(user) {
   const authorised = !!user && user.email?.toLowerCase() === ADMIN_EMAIL;
   adminForm.hidden = authorised;
   loggedInActions.hidden = !authorised;
+  visitorAdmin.hidden = !authorised;
   adminStatus.textContent = authorised ? 'Successfully logged in as ' + user.email : '';
+  if (authorised) loadVisitorNames();
   if (user && !authorised) supabase.auth.signOut();
 }
 
@@ -202,6 +273,7 @@ document.getElementById('logoutButton').addEventListener('click', async () => {
   await supabase.auth.signOut();
   adminForm.hidden = false;
   loggedInActions.hidden = true;
+  visitorAdmin.hidden = true;
   adminStatus.textContent = 'You have logged out.';
   document.getElementById('adminPassword').value = '';
 });
