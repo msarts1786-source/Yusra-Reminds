@@ -85,7 +85,7 @@ footer{text-align:center;padding:24px 16px 30px;color:#725c70;font:11px Arial,sa
   <section class="hero">
     <div class="hero-inner">
       <div class="eyebrow">Faith · Reflection · Remembrance</div>
-      <h1>Yusra <span>Reminds.</span></h1>
+      <h1>Yusra <span>Reminds</span></h1>
       <p class="tagline">A reminder for every heart. Stay connected with Yusra Reminds on our official platforms.</p>
       <div class="socials">
         <a class="social-link" href="https://youtube.com/@yusra_reminds?si=luWMF_W8CyI6OB6J" target="_blank" rel="noopener noreferrer">YouTube</a>
@@ -192,7 +192,7 @@ adminForm.addEventListener('submit', async (event) => {
   loginButton.disabled = false;
   loginButton.textContent = 'Login';
   if (error) {
-    adminStatus.textContent = 'Login failed. Please check your Admin ID and password.';
+    adminStatus.textContent = 'Login failed: ' + error.message;
     return;
   }
   setAdminState(data.user);
