@@ -13,7 +13,7 @@
 body{margin:0;min-height:100vh;color:var(--deep);font-family:Georgia,'Times New Roman',serif;background-image:linear-gradient(135deg,rgba(255,238,247,.12),rgba(222,151,194,.08)),url("yusra-islamic-pink-bg.webp");background-size:cover;background-position:center center;background-attachment:fixed;background-repeat:no-repeat}
 button,input{font:inherit}
 a{text-decoration:none;color:inherit}
-#gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;overflow:hidden;background:radial-gradient(ellipse at 18% 18%,#fff9 0,transparent 34%),radial-gradient(ellipse at 82% 78%,#f8d4e9aa 0,transparent 38%),linear-gradient(145deg,#f5cde1,#e8acd0 52%,#d88fba)}
+#gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;overflow:hidden;background:linear-gradient(135deg,rgba(255,238,247,.28),rgba(222,151,194,.22)),url("yusra-islamic-pink-bg.webp") center/cover no-repeat}
 #gate:before,#gate:after{content:"";position:absolute;width:55vw;height:55vw;max-width:620px;max-height:620px;border-radius:45% 55% 60% 40%;filter:blur(55px);opacity:.55;pointer-events:none;animation:liquidFloat 12s ease-in-out infinite alternate}
 #gate:before{background:#fff0f8;top:-22%;left:-12%}#gate:after{background:#c76ca7;right:-18%;bottom:-28%;animation-delay:-6s}
 @keyframes liquidFloat{to{transform:translate(8vw,-5vh) rotate(35deg) scale(1.15)}}
@@ -31,7 +31,7 @@ button,.social-link{border:0;border-radius:30px;padding:14px 24px;background:lin
 button:hover,.social-link:hover{transform:translateY(-2px);filter:brightness(1.04)}
 #enter{width:100%;margin-top:12px;padding:16px;border-radius:16px}
 #error{font:12px Arial,sans-serif;color:#a53d72;margin-top:10px}
-#welcomeSplash{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 15% 15%,#fff9,transparent 38%),radial-gradient(ellipse at 85% 80%,#f4c0dcaa,transparent 40%),linear-gradient(135deg,#f7d7e8,#e6a9ce 55%,#d98dbb);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
+#welcomeSplash{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,rgba(255,238,247,.25),rgba(222,151,194,.2)),url("yusra-islamic-pink-bg.webp") center/cover no-repeat;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
 #welcomeSplash.show{opacity:1;visibility:visible}
 .welcome-glass{text-align:center;padding:42px 28px;width:min(100%,520px);border:1px solid #ffffffc9;border-radius:32px;background:#fff5;backdrop-filter:blur(28px);box-shadow:0 28px 90px #8d47704a,inset 0 1px 2px #fff;transform:translateY(22px) scale(.94);opacity:0}
 #welcomeSplash.show .welcome-glass{animation:welcomeIn .9s cubic-bezier(.2,.8,.2,1) forwards}
